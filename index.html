@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101c">
+<title>ReelMaker AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10101c;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{font-size:27px;font-weight:bold;color:#a78bfa}
+.sub{color:#aaa;font-size:13px;margin:8px 0 25px}
+.card{
+ background:#1d1d30;border:1px solid #34344b;
+ border-radius:15px;padding:18px;margin-bottom:16px;
+}
+label{display:block;margin-bottom:10px;font-weight:bold}
+textarea,select{
+ width:100%;background:#111121;color:white;
+ border:1px solid #44445d;border-radius:10px;
+ padding:13px;font-size:15px;margin-bottom:14px;
+}
+textarea{height:110px;resize:vertical}
+button{
+ border:0;border-radius:10px;padding:14px;
+ background:#8057ed;color:white;font-weight:bold;
+ font-size:15px;width:100%;cursor:pointer;
+}
+.secondary{background:#33334a;margin-top:10px}
+h3{margin-top:0}
+#result{white-space:pre-wrap;line-height:1.7;color:#e1dcff}
+.scene{
+ background:#292942;padding:12px;border-radius:10px;
+ margin:9px 0;color:#ddd;
+}
+footer{text-align:center;color:#777;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>✦ ReelMaker AI</header>
+<div class="sub">Your AI Story & Reel Studio</div>
+
+<div class="card">
+<h3>🎬 Create your story</h3>
+<label>अपनी कहानी का विषय लिखो</label>
+<textarea id="prompt" placeholder="जैसे: एक रहस्यमयी गांव की डरावनी कहानी..."></textarea>
+
+<label>Video category</label>
+<select id="category">
+<option>Horror Story</option>
+<option>Village Story</option>
+<option>Moral Story</option>
+<option>Mystery</option>
+</select>
+
+<label>Video language</label>
+<select id="language">
+<option>Hindi</option>
+<option>English</option>
+</select>
+
+<button onclick="generate()">✦ Generate Story</button>
+</div>
+
+<div class="card" id="output" style="display:none">
+<h3>📝 Your Script</h3>
+<div id="result"></div>
+<button onclick="speak()">🔊 Listen Voice</button>
+<button class="secondary" onclick="stopVoice()">Stop Voice</button>
+<button class="secondary" onclick="copyScript()">Copy Script</button>
+</div>
+
+<div class="card">
+<h3>🎥 Reel Settings</h3>
+<div class="scene">
+📱 Format: 9:16 Vertical Reel
+</div>
+<div class="scene">
+⏱️ Duration: 40–45 Seconds
+</div>
+<div class="scene">
+🎨 Style: AI Storytelling
+</div>
+</div>
+
+<footer>ReelMaker AI • Made for Creators</footer>
+
+<script>
+let currentScript="";
+
+function generate(){
+ const prompt=document.getElementById("prompt").value.trim();
+ const category=document.getElementById("category").value;
+ const lang=document.getElementById("language").value;
+
+ if(!prompt){
+  alert("Pehle story ka topic likho!");
+  return;
+ }
+
+ if(lang==="Hindi"){
+ currentScript=
+ "एक गांव में "+prompt+"।\n\n"+
+ "उस गांव में एक ऐसा रहस्य था जिसके बारे में कोई बात नहीं करता था।\n\n"+
+ "एक दिन एक लड़के ने उस रहस्य को जानने का फैसला किया।\n\n"+
+ "जैसे ही वह आगे बढ़ा, उसे कुछ ऐसा दिखाई दिया जिसे देखकर वह हैरान रह गया।\n\n"+
+ "लेकिन असली डर तो अभी शुरू होना बाकी था।\n\n"+
+ "आखिर उस गांव में क्या छिपा था? जानने के लिए अगला भाग जरूर देखना!";
+ }else{
+ currentScript=
+ "In a village, "+prompt+".\n\n"+
+ "Nobody knew the secret hidden there.\n\n"+
+ "One day, a young boy decided to discover the truth.\n\n"+
+ "But what he found changed everything.\n\n"+
+ "The real mystery was just beginning.\n\n"+
+ "Follow for the next part!";
+ }
+
+ document.getElementById("result").textContent=currentScript;
+ document.getElementById("output").style.display="block";
+}
+
+function speak(){
+ if(!currentScript)return;
+ if(!("speechSynthesis" in window)){
+  alert("Voice playback is not supported in this browser.");
+  return;
+ }
+ speechSynthesis.cancel();
+ let voice=new SpeechSynthesisUtterance(currentScript);
+ voice.lang=document.getElementById("language").value==="Hindi"?"hi-IN":"en-US";
+ voice.rate=0.95;
+ speechSynthesis.speak(voice);
+}
+
+function stopVoice(){
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+
+function copyScript(){
+ if(!currentScript)return;
+ if(navigator.clipboard){
+ navigator.clipboard.writeText(currentScript)
+ .then(()=>alert("Script copied!"))
+ .catch(()=>alert("Copy not available"));
+ }else{
+ alert("Copy this script manually.");
+ }
+}
+</script>
+</body>
+</html>
